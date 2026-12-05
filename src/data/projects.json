@@ -1,0 +1,116 @@
+[
+  {
+    "slug": "shahrisabz-city-hotel",
+    "name": "Shahrisabz City Hotel",
+    "city": {
+      "uz": "Shahrisabz",
+      "ru": "Шахрисабз",
+      "en": "Shahrisabz"
+    },
+    "category": "hotel",
+    "status": "live",
+    "url": "https://demo-shahrisabz-city-hotel-07c2b6.pages.dev",
+    "screenshot": "/previews/shahrisabz-city-hotel.jpg",
+    "lighthouse": 99,
+    "description": {
+      "uz": "Uch tilli mehmon uyi sayti: bron so‘rovi, xarita va to‘g‘ridan-to‘g‘ri aloqa.",
+      "ru": "Сайт гостевого дома на трёх языках: запрос брони, карта и прямая связь.",
+      "en": "A three-language guest house site with a booking request, a map and direct contact."
+    }
+  },
+  {
+    "slug": "chambil",
+    "name": "Chambil",
+    "city": {
+      "uz": "Shahrisabz",
+      "ru": "Шахрисабз",
+      "en": "Shahrisabz"
+    },
+    "category": "hotel",
+    "status": "live",
+    "url": "https://demo-chambil-c275e7.pages.dev",
+    "screenshot": "/previews/chambil.jpg",
+    "lighthouse": 99,
+    "description": {
+      "uz": "Mehmon uyi uchun uch tilli sayt: bron so‘rovi va manzil bir sahifada.",
+      "ru": "Сайт гостевого дома на трёх языках: запрос брони и адрес на одной странице.",
+      "en": "A three-language guest house site with the booking request and address on one page."
+    }
+  },
+  {
+    "slug": "anoragul",
+    "name": "Anoragul",
+    "city": {
+      "uz": "Shahrisabz",
+      "ru": "Шахрисабз",
+      "en": "Shahrisabz"
+    },
+    "category": "hotel",
+    "status": "live",
+    "url": "https://demo-anoragul-guest-house-9d608d.pages.dev",
+    "screenshot": "/previews/anoragul.jpg",
+    "lighthouse": 99,
+    "description": {
+      "uz": "Mehmon uyining uch tilli sayti: galereya, bron so‘rovi va bir bosishda qo‘ng‘iroq.",
+      "ru": "Сайт гостевого дома на трёх языках: галерея, запрос брони и звонок в одно касание.",
+      "en": "A three-language guest house site with a gallery, a booking request and one-tap calling."
+    }
+  },
+  {
+    "slug": "kesh-palace",
+    "name": "Kesh Palace",
+    "city": {
+      "uz": "Shahrisabz",
+      "ru": "Шахрисабз",
+      "en": "Shahrisabz"
+    },
+    "category": "hotel",
+    "status": "live",
+    "url": "https://demo-hotel-kesh-palace-542709.pages.dev",
+    "screenshot": "/previews/kesh-palace.jpg",
+    "lighthouse": 100,
+    "description": {
+      "uz": "Mehmonxonaning uch tilli sayti: Google Maps bahosi, galereya, bron so‘rovi va xarita.",
+      "ru": "Сайт отеля на трёх языках: рейтинг Google Maps, галерея, запрос брони и карта.",
+      "en": "A three-language hotel site with the Google Maps rating, a gallery, a booking request and a map."
+    }
+  },
+  {
+    "slug": "restaurant-demo",
+    "name": "Demo № 05",
+    "city": {
+      "uz": "Shahrisabz",
+      "ru": "Шахрисабз",
+      "en": "Shahrisabz"
+    },
+    "category": "restaurant",
+    "status": "building",
+    "url": "",
+    "screenshot": "",
+    "lighthouse": 0,
+    "description": {
+      "uz": "Restoran uchun menyu va stol band qilish sahifasi.",
+      "ru": "Страница ресторана с меню и бронированием стола.",
+      "en": "A restaurant page with a menu and table booking."
+    }
+  },
+  {
+    "slug": "service-demo",
+    "name": "Demo № 06",
+    "city": {
+      "uz": "Shahrisabz",
+      "ru": "Шахрисабз",
+      "en": "Shahrisabz"
+    },
+    "category": "service",
+    "status": "building",
+    "url": "",
+    "screenshot": "",
+    "lighthouse": 0,
+    "description": {
+      "uz": "Transfer va gid xizmatlari uchun buyurtma sahifasi.",
+      "ru": "Страница заказа трансфера и услуг гида.",
+      "en": "A request page for transfers and guide services."
+    }
+  }
+]
