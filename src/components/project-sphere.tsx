@@ -120,7 +120,7 @@ export function ProjectSphere({ projects, language, t }: Props) {
     const height = container.clientHeight || 560;
 
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
-    camera.position.set(0, 0, 6.65);
+    camera.position.set(0, 0, 7.65);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -129,6 +129,9 @@ export function ProjectSphere({ projects, language, t }: Props) {
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
+    renderer.domElement.style.display = "block";
+    renderer.domElement.style.width = "100%";
+    renderer.domElement.style.height = "100%";
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.setClearColor(0x000000, 0);
 
@@ -443,8 +446,8 @@ export function ProjectSphere({ projects, language, t }: Props) {
     const resizeObserver = new ResizeObserver((entries) => {
       const entry = entries[0];
       if (!entry) return;
-      const w = entry.contentRect.width;
-      const h = entry.contentRect.height;
+      const w = Math.round(entry.contentRect.width);
+      const h = Math.round(entry.contentRect.height);
       if (w > 0 && h > 0) {
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
