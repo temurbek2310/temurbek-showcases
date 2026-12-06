@@ -120,7 +120,7 @@ export function ProjectSphere({ projects, language, t }: Props) {
     const height = container.clientHeight || 560;
 
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
-    camera.position.set(0, 0, 7.65);
+    camera.position.set(0, 0, 6.85);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -550,7 +550,7 @@ export function ProjectSphere({ projects, language, t }: Props) {
         role="region"
         aria-label={t.sphere.ariaLabel}
         className={cn(
-          "relative aspect-square w-full max-w-[560px] touch-none select-none",
+          "relative aspect-square w-full max-w-[640px] touch-none select-none xl:max-w-[680px]",
           isDragging ? "cursor-grabbing" : "cursor-grab"
         )}
       >

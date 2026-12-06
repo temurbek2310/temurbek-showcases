@@ -13,7 +13,7 @@ interface Props {
 }
 
 const GLOBE_CONTAINER_CLASS =
-  "relative flex aspect-square w-full max-w-[560px] items-center justify-center";
+  "relative flex aspect-square w-full max-w-[640px] items-center justify-center xl:max-w-[680px]";
 
 function GlobePlaceholder({ dragHint }: { dragHint: string }) {
   return (
