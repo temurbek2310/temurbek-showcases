@@ -4,6 +4,7 @@ import { MotionConfig } from "motion/react";
 
 import { LanguageSwitch } from "@/components/language-switch";
 import { ProjectGrid } from "@/components/project-grid";
+import { ProjectSphere } from "@/components/project-sphere";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { BorderBeam } from "@/components/ui/border-beam";
 import { DotPattern } from "@/components/ui/dot-pattern";
@@ -55,42 +56,54 @@ export function Showcase() {
             height={22}
             className="-z-10 text-white/25 mask-[radial-gradient(ellipse_70%_65%_at_50%_40%,#000_10%,transparent_75%)]"
           />
-          <div className="mx-auto flex max-w-4xl flex-col items-center px-5 py-24 text-center sm:px-8 sm:py-36">
-            <BlurFade delay={0}>
-              <p className="rounded-full border border-line bg-black px-3 py-1.5 font-mono text-xs text-muted">
-                {t.hero.eyebrow}
-              </p>
-            </BlurFade>
-            <BlurFade delay={0.1}>
-              <h1 className="mt-7 text-balance text-4xl font-semibold leading-[1.08] tracking-tighter sm:text-6xl lg:text-7xl">
-                {t.hero.title}
-              </h1>
-            </BlurFade>
-            <BlurFade delay={0.2}>
-              <p className="mx-auto mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg">
-                {t.hero.subtitle}
-              </p>
-            </BlurFade>
-            <BlurFade delay={0.3} className="mt-9 flex w-full flex-col justify-center gap-3 sm:w-auto sm:flex-row">
-              <a href="#projects" className={primaryButton}>{t.hero.primary}</a>
-              <a href={telegramUrl} target="_blank" rel="noopener noreferrer" className={secondaryButton}>
-                {t.hero.secondary}
-              </a>
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-12 lg:gap-10 lg:py-28">
+            <div className="flex flex-col items-start text-left lg:col-span-6">
+              <BlurFade delay={0}>
+                <p className="rounded-full border border-line bg-black px-3 py-1.5 font-mono text-xs text-muted">
+                  {t.hero.eyebrow}
+                </p>
+              </BlurFade>
+              <BlurFade delay={0.1}>
+                <h1 className="mt-6 text-balance text-4xl font-semibold leading-[1.08] tracking-tighter sm:text-5xl lg:text-6xl">
+                  {t.hero.title}
+                </h1>
+              </BlurFade>
+              <BlurFade delay={0.2}>
+                <p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg">
+                  {t.hero.subtitle}
+                </p>
+              </BlurFade>
+              <BlurFade delay={0.28} className="mt-8 w-full max-w-lg">
+                <dl
+                  aria-label={t.stats.label}
+                  className="grid grid-cols-3 gap-4 border-y border-line py-5"
+                >
+                  {stats.map((stat, index) => (
+                    <div key={index} className="flex flex-col-reverse gap-1">
+                      <dt className="text-xs leading-snug text-muted sm:text-sm">{stat.label}</dt>
+                      <dd className="font-mono text-3xl font-medium tracking-tighter sm:text-4xl">
+                        <NumberTicker
+                          value={stat.value}
+                          delay={0.35 + index * 0.06}
+                          className="tracking-tighter text-foreground dark:text-foreground"
+                        />
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </BlurFade>
+              <BlurFade delay={0.35} className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+                <a href="#projects" className={primaryButton}>{t.hero.primary}</a>
+                <a href={telegramUrl} target="_blank" rel="noopener noreferrer" className={secondaryButton}>
+                  {t.hero.secondary}
+                </a>
+              </BlurFade>
+            </div>
+
+            <BlurFade delay={0.2} className="flex w-full items-center justify-center lg:col-span-6">
+              <ProjectSphere projects={projects} language={language} t={t} />
             </BlurFade>
           </div>
-        </section>
-
-        <section aria-label={t.stats.label} className="border-b border-line bg-background">
-          <dl className="mx-auto grid max-w-6xl divide-y divide-line px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-8">
-            {stats.map((stat, index) => (
-              <BlurFade key={index} delay={0.4 + index * 0.08} className="flex flex-col-reverse items-center gap-2 py-8 text-center sm:py-12">
-                <dt className="text-sm text-muted">{stat.label}</dt>
-                <dd className="font-mono text-5xl font-medium tracking-tighter">
-                  <NumberTicker value={stat.value} delay={0.4} className="tracking-tighter text-foreground dark:text-foreground" />
-                </dd>
-              </BlurFade>
-            ))}
-          </dl>
         </section>
 
         <ProjectGrid language={language} t={t} />

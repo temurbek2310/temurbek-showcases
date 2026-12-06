@@ -14,6 +14,10 @@ const uz = {
     primary: "Loyihalarni ko‘rish",
     secondary: "Telegram’da yozish",
   },
+  sphere: {
+    ariaLabel: "Interaktiv 3D loyihalar sferasi",
+    dragHint: "Aylantirish uchun torting",
+  },
   stats: { label: "Raqamlarda", live: "jonli sayt", lighthouse: "Lighthouse mobil bali", hours: "soatda tayyor demo" },
   projects: { title: "Loyihalar", count: "ta loyiha", empty: "Bu filtrlarga mos loyiha hozircha yo‘q.", reset: "Filtrlarni tozalash" },
   filters: { category: "Kategoriya", status: "Holat", all: "Hammasi" },
@@ -40,6 +44,10 @@ const ru: Messages = {
     primary: "Смотреть проекты",
     secondary: "Написать в Telegram",
   },
+  sphere: {
+    ariaLabel: "Интерактивная 3D-сфера проектов",
+    dragHint: "Потяните для вращения",
+  },
   stats: { label: "В цифрах", live: "работающих сайта", lighthouse: "балл Lighthouse (mobile)", hours: "часов на готовое демо" },
   projects: { title: "Проекты", count: "проектов", empty: "По этим фильтрам проектов пока нет.", reset: "Сбросить фильтры" },
   filters: { category: "Категория", status: "Статус", all: "Все" },
@@ -62,6 +70,10 @@ const en: Messages = {
     subtitle: "Three-language websites for hotels, restaurants and services. Open the finished examples and try them.",
     primary: "See the projects",
     secondary: "Message on Telegram",
+  },
+  sphere: {
+    ariaLabel: "Interactive 3D project sphere",
+    dragHint: "Drag to rotate",
   },
   stats: { label: "In numbers", live: "live sites", lighthouse: "Lighthouse mobile score", hours: "hours to a working demo" },
   projects: { title: "Projects", count: "projects", empty: "No project matches these filters yet.", reset: "Clear filters" },
