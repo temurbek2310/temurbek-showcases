@@ -56,8 +56,8 @@ export function Showcase() {
             height={22}
             className="-z-10 text-white/25 mask-[radial-gradient(ellipse_70%_65%_at_50%_40%,#000_10%,transparent_75%)]"
           />
-          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-12 lg:gap-10 lg:py-28">
-            <div className="flex flex-col items-start text-left lg:col-span-6">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-12 lg:gap-8 lg:py-20">
+            <div className="flex flex-col items-start text-left lg:col-span-5">
               <BlurFade delay={0}>
                 <p className="rounded-full border border-line bg-black px-3 py-1.5 font-mono text-xs text-muted">
                   {t.hero.eyebrow}
@@ -100,7 +100,7 @@ export function Showcase() {
               </BlurFade>
             </div>
 
-            <BlurFade delay={0.2} className="flex w-full items-center justify-center lg:col-span-6">
+            <BlurFade delay={0.2} className="flex w-full items-center justify-center lg:col-span-7">
               <ProjectSphere projects={projects} language={language} t={t} />
             </BlurFade>
           </div>
