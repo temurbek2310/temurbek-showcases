@@ -2,9 +2,9 @@
 
 import { MotionConfig } from "motion/react";
 
+import { HeroGlobeLoader } from "@/components/HeroGlobeLoader";
 import { LanguageSwitch } from "@/components/language-switch";
 import { ProjectGrid } from "@/components/project-grid";
-import { ProjectSphere } from "@/components/project-sphere";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { BorderBeam } from "@/components/ui/border-beam";
 import { DotPattern } from "@/components/ui/dot-pattern";
@@ -101,7 +101,7 @@ export function Showcase() {
             </div>
 
             <BlurFade delay={0.2} className="flex w-full items-center justify-center lg:col-span-7">
-              <ProjectSphere projects={projects} language={language} t={t} />
+              <HeroGlobeLoader projects={projects} language={language} t={t} />
             </BlurFade>
           </div>
         </section>

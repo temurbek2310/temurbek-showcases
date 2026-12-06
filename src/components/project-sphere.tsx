@@ -448,16 +448,23 @@ export function ProjectSphere({ projects, language, t }: Props) {
       if (w > 0 && h > 0) {
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(w, h);
       }
     });
     resizeObserver.observe(container);
 
-    // Render loop
+    // Render loop with IntersectionObserver pause when off-screen
     let frameId = 0;
     let lastTime = performance.now();
+    let isInView = true;
 
     const animate = (now: number) => {
+      if (!isInView) {
+        frameId = 0;
+        return;
+      }
+
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
@@ -477,10 +484,40 @@ export function ProjectSphere({ projects, language, t }: Props) {
       renderer.render(scene, camera);
       frameId = requestAnimationFrame(animate);
     };
-    frameId = requestAnimationFrame(animate);
+
+    const startLoop = () => {
+      if (!frameId) {
+        lastTime = performance.now();
+        frameId = requestAnimationFrame(animate);
+      }
+    };
+
+    const stopLoop = () => {
+      if (frameId) {
+        cancelAnimationFrame(frameId);
+        frameId = 0;
+      }
+    };
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries[0]?.isIntersecting ?? true;
+        isInView = visible;
+        if (visible) {
+          startLoop();
+        } else {
+          stopLoop();
+        }
+      },
+      { threshold: 0.01 }
+    );
+    intersectionObserver.observe(container);
+
+    startLoop();
 
     return () => {
-      cancelAnimationFrame(frameId);
+      stopLoop();
+      intersectionObserver.disconnect();
       resizeObserver.disconnect();
       mq.removeEventListener("change", syncMotionPref);
 
