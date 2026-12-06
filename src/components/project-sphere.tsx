@@ -120,7 +120,7 @@ export function ProjectSphere({ projects, language, t }: Props) {
     const height = container.clientHeight || 560;
 
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
-    camera.position.set(0, 0.1, 6.35);
+    camera.position.set(0, 0, 6.65);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -146,10 +146,10 @@ export function ProjectSphere({ projects, language, t }: Props) {
     rimLight.position.set(5.0, -2.0, -3.5);
     scene.add(rimLight);
 
-    // Tilt group (Earth's ~23.4° axial tilt) + Spin group (Y-axis 360° rotation)
+    // Upright globe group (no diagonal axial tilt) + Spin group (vertical Y-axis)
     const tiltGroup = new THREE.Group();
-    tiltGroup.rotation.z = THREE.MathUtils.degToRad(23.4);
-    tiltGroup.rotation.x = THREE.MathUtils.degToRad(8);
+    tiltGroup.rotation.z = 0;
+    tiltGroup.rotation.x = 0;
     scene.add(tiltGroup);
 
     const spinGroup = new THREE.Group();
@@ -479,6 +479,8 @@ export function ProjectSphere({ projects, language, t }: Props) {
           -0.55,
           0.75
         );
+        // Gently damp vertical tilt back toward upright (0) after release
+        tiltGroup.rotation.x += (0 - tiltGroup.rotation.x) * (1 - Math.exp(-2.2 * dt));
       }
 
       renderer.render(scene, camera);
@@ -545,7 +547,7 @@ export function ProjectSphere({ projects, language, t }: Props) {
         role="region"
         aria-label={t.sphere.ariaLabel}
         className={cn(
-          "relative aspect-square w-full max-w-[350px] touch-none select-none sm:max-w-[480px] lg:h-[620px] lg:w-[620px] lg:max-w-none xl:h-[660px] xl:w-[660px]",
+          "relative aspect-square w-full max-w-[560px] touch-none select-none",
           isDragging ? "cursor-grabbing" : "cursor-grab"
         )}
       >
