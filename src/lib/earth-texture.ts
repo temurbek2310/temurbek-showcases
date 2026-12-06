@@ -106,11 +106,11 @@ export function createEarthCanvasTexture(): HTMLCanvasElement {
   if (!ctx) return canvas;
 
   // Deep matte ocean
-  ctx.fillStyle = "#050507";
+  ctx.fillStyle = "#050508";
   ctx.fillRect(0, 0, width, height);
 
   // Subtle lat/lon graticule grid
-  ctx.strokeStyle = "rgba(255, 255, 255, 0.032)";
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.035)";
   ctx.lineWidth = 1;
 
   for (let lon = -150; lon <= 180; lon += 30) {
@@ -129,9 +129,9 @@ export function createEarthCanvasTexture(): HTMLCanvasElement {
     ctx.stroke();
   }
 
-  // Continents
-  ctx.fillStyle = "#1e1e24";
-  ctx.strokeStyle = "#32323b";
+  // Continents (#32323a–#3f3f46) with crisp thin coastline border
+  ctx.fillStyle = "#36363f";
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
   ctx.lineWidth = 1.6;
   ctx.lineJoin = "round";
 

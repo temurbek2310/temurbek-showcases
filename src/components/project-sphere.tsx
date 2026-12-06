@@ -27,8 +27,8 @@ interface HoveredInfo {
 }
 
 const GLOBE_RADIUS = 1.9;
-const PATCH_RADIUS = GLOBE_RADIUS + 0.045;
-const BORDER_RADIUS = GLOBE_RADIUS + 0.038;
+const PATCH_RADIUS = GLOBE_RADIUS + 0.018;
+const BORDER_RADIUS = GLOBE_RADIUS + 0.014;
 const BASE_SPIN_SPEED = 0.16; // rad/s steady 360° rotation
 const DRAG_THRESHOLD_PX = 6;
 
@@ -120,7 +120,7 @@ export function ProjectSphere({ projects, language, t }: Props) {
     const height = container.clientHeight || 560;
 
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
-    camera.position.set(0, 0.12, 6.5);
+    camera.position.set(0, 0.1, 6.35);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -134,16 +134,16 @@ export function ProjectSphere({ projects, language, t }: Props) {
 
     container.appendChild(renderer.domElement);
 
-    // Lighting
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.95);
+    // Lighting: top-left key light + soft rim light for clear 3D curvature
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.75);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
-    keyLight.position.set(5, 3.5, 5);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
+    keyLight.position.set(-4.5, 4.0, 4.5);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xa1a1aa, 0.45);
-    rimLight.position.set(-5, -2, -4);
+    const rimLight = new THREE.DirectionalLight(0xd4d4d8, 0.6);
+    rimLight.position.set(5.0, -2.0, -3.5);
     scene.add(rimLight);
 
     // Tilt group (Earth's ~23.4° axial tilt) + Spin group (Y-axis 360° rotation)
@@ -220,36 +220,41 @@ export function ProjectSphere({ projects, language, t }: Props) {
       const isLive = project.status === "live" && Boolean(project.screenshot);
 
       const thetaCenter = Math.PI / 2 - THREE.MathUtils.degToRad(lat);
-      const thetaLength = 0.33;
+      const thetaLength = 0.36;
       const phiLength = (thetaLength * 1.6) / Math.max(0.25, Math.sin(thetaCenter));
       const thetaStart = thetaCenter - thetaLength / 2;
       const phiStart = THREE.MathUtils.degToRad(lon + 180) - phiLength / 2;
 
-      // Subtle curved border frame behind the sticker
-      const padTheta = 0.013;
+      // Crisp 1px-style subtle white border frame behind the curved sticker
+      const padTheta = 0.009;
       const padPhi = (padTheta * 1.6) / Math.max(0.25, Math.sin(thetaCenter));
       const borderGeo = new THREE.SphereGeometry(
         BORDER_RADIUS,
-        24,
-        16,
+        32,
+        20,
         phiStart - padPhi,
         phiLength + 2 * padPhi,
         thetaStart - padTheta,
         thetaLength + 2 * padTheta
       );
       const borderMat = new THREE.MeshBasicMaterial({
-        color: isLive ? 0x3f3f46 : 0x27272a,
+        color: 0xffffff,
+        transparent: true,
+        opacity: isLive ? 0.18 : 0.14,
+        polygonOffset: true,
+        polygonOffsetFactor: -1,
+        polygonOffsetUnits: -1,
       });
       const borderMesh = new THREE.Mesh(borderGeo, borderMat);
       spinGroup.add(borderMesh);
       disposables.geometries.push(borderGeo);
       disposables.materials.push(borderMat);
 
-      // Curved screenshot patch
+      // Curved screenshot patch tightly hugging the globe
       const patchGeo = new THREE.SphereGeometry(
         PATCH_RADIUS,
-        24,
-        16,
+        32,
+        20,
         phiStart,
         phiLength,
         thetaStart,
@@ -275,6 +280,9 @@ export function ProjectSphere({ projects, language, t }: Props) {
       const patchMat = new THREE.MeshBasicMaterial({
         map: patchTex,
         toneMapped: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -2,
+        polygonOffsetUnits: -2,
       });
       const patchMesh = new THREE.Mesh(patchGeo, patchMat);
       spinGroup.add(patchMesh);
@@ -340,7 +348,7 @@ export function ProjectSphere({ projects, language, t }: Props) {
 
     const clearHover = () => {
       if (state.activeBorderMat) {
-        state.activeBorderMat.color.setHex(state.activeLive ? 0x3f3f46 : 0x27272a);
+        state.activeBorderMat.opacity = state.activeLive ? 0.18 : 0.14;
         state.activeBorderMat = null;
       }
       setHovered(null);
@@ -390,11 +398,11 @@ export function ProjectSphere({ projects, language, t }: Props) {
       }
 
       if (state.activeBorderMat && state.activeBorderMat !== hit.borderMat) {
-        state.activeBorderMat.color.setHex(state.activeLive ? 0x3f3f46 : 0x27272a);
+        state.activeBorderMat.opacity = state.activeLive ? 0.18 : 0.14;
       }
 
       const isLive = hit.project.status === "live";
-      hit.borderMat.color.setHex(0xffffff);
+      hit.borderMat.opacity = 0.85;
       state.activeBorderMat = hit.borderMat;
       state.activeLive = isLive;
 
@@ -500,7 +508,7 @@ export function ProjectSphere({ projects, language, t }: Props) {
         role="region"
         aria-label={t.sphere.ariaLabel}
         className={cn(
-          "relative aspect-square w-full max-w-[360px] touch-none select-none sm:max-w-[460px] lg:h-[560px] lg:w-[560px] lg:max-w-none xl:h-[600px] xl:w-[600px]",
+          "relative aspect-square w-full max-w-[350px] touch-none select-none sm:max-w-[480px] lg:h-[620px] lg:w-[620px] lg:max-w-none xl:h-[660px] xl:w-[660px]",
           isDragging ? "cursor-grabbing" : "cursor-grab"
         )}
       >
